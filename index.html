@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmed Qunana | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        body {
+            background-color: #0d0d0d;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+        header h1 span {
+            color: #ff4757;
+        }
+        header p {
+            color: #a4b0be;
+            font-size: 1.1rem;
+        }
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .project-card {
+            background: #151515;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: #ff4757;
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.1);
+        }
+        .project-card h3 {
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+        .project-card p {
+            color: #a4b0be;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #ff4757;
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background-color: #ff6b81;
+        }
+        footer {
+            margin-top: 60px;
+            color: #57606f;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>أحمد قنانة <span>| Ahmed Qunana</span></h1>
+        <p>مطور واجهات ومبرمج طموح | مهتم بتطوير الويب وتقنيات المستقبل</p>
+    </header>
+
+    <div class="projects-container">
+        <!-- المشروع الأول -->
+        <div class="project-card">
+            <div>
+                <h3>Mimo Store (Shoes)</h3>
+                <p>متجر إلكتروني أرشيفي لأحدث السنيكرز والتريندات مع لوحة تحكم سرية (Admin CRUD) ودعم لطلب الواتساب.</p>
+            </div>
+            <a href="https://ahmedemad0311.github.io/Mimo-Store-Shoes/" target="_blank" class="btn">معاينة المشروع 🔗</a>
+        </div>
+
+        <!-- المشروع الثاني -->
+        <div class="project-card">
+            <div>
+                <h3>Mimo Restaurant</h3>
+                <p>موقع مطعم تفاعلي فاخر يعرض منيو الطعام مع تجربة حجز طاولات وسلة مشتريات بستايل مظلم عصرية.</p>
+            </div>
+            <a href="https://ahmedemad0311.github.io/Mimo-Restaurant/" target="_blank" class="btn">معاينة المشروع 🔗</a>
+        </div>
+
+        <!-- المشروع الثالث -->
+        <div class="project-card">
+            <div>
+                <h3>Mimo Pass</h3>
+                <p>أداة ذكية لتوليد كلمات مرور قوية وعشوائية بنقرة واحدة، لتأمين الحسابات بأقصى درجات الأمان.</p>
+            </div>
+            <a href="https://ahmedemad0311.github.io/Mimo-Pass/" target="_blank" class="btn">معاينة المشروع 🔗</a>
+        </div>
+
+        <!-- المشروع الرابع -->
+        <div class="project-card">
+            <div>
+                <h3>Mimo Tasks</h3>
+                <p>تطبيق ويب عصري لتنظيم المهام اليومية وإدارتها بكفاءة عالية، يتيح لك إضافة وتتبع وحذف المهام بسهولة بواجهة مظلمة سريعة وجذابة.</p>
+            </div>
+            <a href="https://ahmedemad0311.github.io/Mimo-Tasks/" target="_blank" class="btn">معاينة المشروع 🔗</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ahmed Qunana. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
