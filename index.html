@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahmed Qunana | Portfolio</title>
+    <meta name="description" content="أحمد قنانة - مطور واجهات ويب طموح. معرض مشاريع Mimo: متجر سنيكرز، مطعم، مولد كلمات مرور، ومدير مهام.">
+    <meta property="og:title" content="Ahmed Qunana | Portfolio">
+    <meta property="og:description" content="أحمد قنانة - مطور واجهات ويب طموح. معرض مشاريع Mimo: متجر سنيكرز، مطعم، مولد كلمات مرور، ومدير مهام.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/">
+    <meta property="og:image" content="https://ahmedemad0311.github.io/Ahmed-Qunana-Portfolio/og-image.png">
+    <meta name="theme-color" content="#0d0d0d">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23d63031'/%3E%3Ctext%20x='32'%20y='44'%20font-size='36'%20fill='white'%20text-anchor='middle'%20font-family='Arial,%20sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         * {
@@ -19,19 +27,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 40px 20px;
         }
         header {
+            padding: 40px 20px 0;
             text-align: center;
-            margin-bottom: 50px;
-        }
-        header h1 {
-            font-size: 2.8rem;
-            color: #ffffff;
-            margin-bottom: 10px;
-        }
-        header h1 span {
-            color: #ff4757;
         }
         header p {
             color: #a4b0be;
@@ -43,6 +42,7 @@
             gap: 25px;
             width: 100%;
             max-width: 1000px;
+            padding: 0 20px;
         }
         .project-card {
             background: #151515;
@@ -59,7 +59,7 @@
             border-color: #ff4757;
             box-shadow: 0 10px 20px rgba(255, 71, 87, 0.1);
         }
-        .project-card h3 {
+        .project-card h2 {
             font-size: 1.5rem;
             color: #ffffff;
             margin-bottom: 12px;
@@ -72,7 +72,7 @@
         }
         .btn {
             display: inline-block;
-            background-color: #ff4757;
+            background-color: #d63031;
             color: #ffffff;
             text-decoration: none;
             text-align: center;
@@ -82,11 +82,38 @@
             transition: 0.2s;
         }
         .btn:hover {
-            background-color: #ff6b81;
+            background-color: #ff4757;
+        }
+        .about, .contact {
+            width: 100%;
+            max-width: 1000px;
+            padding: 40px 20px 0;
+            text-align: center;
+        }
+        .about h2, .contact h2 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+        .about h2 span, .contact h2 span {
+            color: #ff4757;
+        }
+        .about p {
+            color: #a4b0be;
+            font-size: 1rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .contact-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
         footer {
             margin-top: 60px;
-            color: #57606f;
+            padding-bottom: 25px;
+            color: #a4b0be;
             font-size: 0.9rem;
             text-align: center;
         }
@@ -99,46 +126,59 @@
         <p>مطور واجهات ومبرمج طموح | مهتم بتطوير الويب وتقنيات المستقبل</p>
     </header>
 
-    <div class="projects-container">
+    <section class="about" id="about">
+        <h2><span>#</span> نبذة عني</h2>
+        <p>أنا أحمد قنانة، مبرمج مصري بيتعلم تطوير الويب من الصفر. ببحب أبني مواقع ومشاريع حقيقية بنفسي، وكل مشاريعي تحت اسم Mimo.</p>
+    </section>
+
+    <section class="projects-container" id="projects">
         <!-- المشروع الأول -->
         <div class="project-card">
             <div>
-                <h3>Mimo Store (Shoes)</h3>
+                <h2>Mimo Store (Shoes)</h2>
                 <p>متجر إلكتروني أرشيفي لأحدث السنيكرز والتريندات مع لوحة تحكم سرية (Admin CRUD) ودعم لطلب الواتساب.</p>
             </div>
-            <a href="https://ahmedemad0311.github.io/Mimo-Store-Shoes/" target="_blank" class="btn">معاينة المشروع 🔗</a>
+            <a href="https://ahmedemad0311.github.io/Mimo-Store-Shoes/" target="_blank" class="btn">معاينة مشروع Mimo Store 🔗</a>
         </div>
 
         <!-- المشروع الثاني -->
         <div class="project-card">
             <div>
-                <h3>Mimo Restaurant</h3>
+                <h2>Mimo Restaurant</h2>
                 <p>موقع مطعم تفاعلي فاخر يعرض منيو الطعام مع تجربة حجز طاولات وسلة مشتريات بستايل مظلم عصرية.</p>
             </div>
-            <a href="https://ahmedemad0311.github.io/Mimo-Restaurant/" target="_blank" class="btn">معاينة المشروع 🔗</a>
+            <a href="https://ahmedemad0311.github.io/Mimo-Restaurant/" target="_blank" class="btn">معاينة مشروع Mimo Restaurant 🔗</a>
         </div>
 
         <!-- المشروع الثالث -->
         <div class="project-card">
             <div>
-                <h3>Mimo Pass</h3>
+                <h2>Mimo Pass</h2>
                 <p>أداة ذكية لتوليد كلمات مرور قوية وعشوائية بنقرة واحدة، لتأمين الحسابات بأقصى درجات الأمان.</p>
             </div>
-            <a href="https://ahmedemad0311.github.io/Mimo-Pass/" target="_blank" class="btn">معاينة المشروع 🔗</a>
+            <a href="https://ahmedemad0311.github.io/Mimo-Pass/" target="_blank" class="btn">معاينة مشروع Mimo Pass 🔗</a>
         </div>
 
         <!-- المشروع الرابع -->
         <div class="project-card">
             <div>
-                <h3>Mimo Tasks</h3>
+                <h2>Mimo Tasks</h2>
                 <p>تطبيق ويب عصري لتنظيم المهام اليومية وإدارتها بكفاءة عالية، يتيح لك إضافة وتتبع وحذف المهام بسهولة بواجهة مظلمة سريعة وجذابة.</p>
             </div>
-            <a href="https://ahmedemad0311.github.io/Mimo-Tasks/" target="_blank" class="btn">معاينة المشروع 🔗</a>
+            <a href="https://ahmedemad0311.github.io/Mimo-Tasks/" target="_blank" class="btn">معاينة مشروع Mimo Tasks 🔗</a>
         </div>
-    </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2><span>#</span> تواصل معايا</h2>
+        <div class="contact-links">
+            <a href="https://github.com/ahmedemad0311" target="_blank" class="btn">GitHub 🔗</a>
+            <a href="mailto:ahmedemadknana@gmail.com" class="btn">إيميل ✉️</a>
+        </div>
+    </section>
 
     <footer>
-        <p>&copy; 2026 Ahmed Qunana. All Rights Reserved.</p>
+        <p dir="ltr">&copy; 2026 Ahmed Qunana. All Rights Reserved.</p>
     </footer>
 
 </body>
