@@ -14,173 +14,66 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%23d63031'/%3E%3Ctext%20x='32'%20y='44'%20font-size='36'%20fill='white'%20text-anchor='middle'%20font-family='Arial,%20sans-serif'%3E%D8%A3%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
-        body {
-            background-color: #0d0d0d;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        header {
-            padding: 40px 20px 0;
-            text-align: center;
-        }
-        header p {
-            color: #a4b0be;
-            font-size: 1.1rem;
-        }
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            width: 100%;
-            max-width: 1000px;
-            padding: 0 20px;
-        }
-        .project-card {
-            background: #151515;
-            border: 1px solid #222;
-            border-radius: 12px;
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: 0.3s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: #ff4757;
-            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.1);
-        }
-        .project-card h2 {
-            font-size: 1.5rem;
-            color: #ffffff;
-            margin-bottom: 12px;
-        }
-        .project-card p {
-            color: #a4b0be;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-        .btn {
-            display: inline-block;
-            background-color: #d63031;
-            color: #ffffff;
-            text-decoration: none;
-            text-align: center;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-        .btn:hover {
-            background-color: #ff4757;
-        }
-        .about, .contact {
-            width: 100%;
-            max-width: 1000px;
-            padding: 40px 20px 0;
-            text-align: center;
-        }
-        .about h2, .contact h2 {
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-        }
-        .about h2 span, .contact h2 span {
-            color: #ff4757;
-        }
-        .about p {
-            color: #a4b0be;
-            font-size: 1rem;
-            line-height: 1.8;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        .contact-links {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        footer {
-            margin-top: 60px;
-            padding-bottom: 25px;
-            color: #a4b0be;
-            font-size: 0.9rem;
-            text-align: center;
-        }
-    </style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+html{scroll-behavior:smooth}
+body{background:#0d0d0d;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+body>*:not(#bg):not(#bar){position:relative;z-index:1}
+#bar{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,#ff4757,#d63031);z-index:9}
+header{padding:70px 20px 10px;text-align:center}
+header h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:900;animation:rise .9s both}
+header h1 span{background:linear-gradient(90deg,#ff4757,#ffa502,#ff4757);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+header p{color:#a4b0be;font-size:1.1rem;margin-top:8px;animation:rise .9s .2s both}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% 0}}
+nav{display:flex;gap:10px;margin-top:22px;justify-content:center;flex-wrap:wrap;animation:rise .9s .4s both}
+nav a{color:#ddd;text-decoration:none;border:1px solid #333;border-radius:99px;padding:6px 16px;font-size:.95rem;transition:.2s}
+nav a:hover{border-color:#ff4757;color:#fff;transform:translateY(-2px)}
+.sec{width:100%;max-width:1000px;padding:50px 20px 0}
+.sec>h2{font-size:1.5rem;margin-bottom:18px;text-align:center}
+.sec>h2 span{color:#ff4757}
+.about{text-align:center}
+.about p{color:#a4b0be;line-height:1.9;max-width:620px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.project-card{background:#151515;border:1px solid #222;border-radius:14px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.project-card:hover{transform:translateY(-6px) rotate(-.5deg);border-color:#ff4757;box-shadow:0 12px 28px rgba(255,71,87,.18)}
+.ico{font-size:2rem;margin-bottom:6px;display:inline-block;transition:.3s}.project-card:hover .ico{transform:scale(1.3) rotate(10deg)}
+.project-card h2{font-size:1.25rem;margin-bottom:8px}
+.project-card p{color:#a4b0be;font-size:.93rem;line-height:1.6}
+.btn{display:inline-block;background:#d63031;color:#fff;text-decoration:none;text-align:center;padding:10px 18px;border-radius:8px;font-weight:600;transition:.2s}
+.btn:hover{background:#ff4757;transform:scale(1.04)}
+.contact{text-align:center}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.rev{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.rev.in{opacity:1;transform:none}
+.project-card.rev.in{transition:opacity .7s,transform .3s,border-color .3s,box-shadow .3s}
+footer{margin-top:60px;padding-bottom:25px;color:#a4b0be;font-size:.9rem;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-
-    <header>
-        <h1>أحمد قنانة <span>| Ahmed Qunana</span></h1>
-        <p>مطور واجهات ومبرمج طموح | مهتم بتطوير الويب وتقنيات المستقبل</p>
-    </header>
-
-    <section class="about" id="about">
-        <h2><span>#</span> نبذة عني</h2>
-        <p>أنا أحمد قنانة، مبرمج مصري بيتعلم تطوير الويب من الصفر. ببحب أبني مواقع ومشاريع حقيقية بنفسي، وكل مشاريعي تحت اسم Mimo.</p>
-    </section>
-
-    <section class="projects-container" id="projects">
-        <!-- المشروع الأول -->
-        <div class="project-card">
-            <div>
-                <h2>Mimo Store (Shoes)</h2>
-                <p>متجر إلكتروني أرشيفي لأحدث السنيكرز والتريندات مع لوحة تحكم سرية (Admin CRUD) ودعم لطلب الواتساب.</p>
-            </div>
-            <a href="https://ahmedemad0311.github.io/Mimo-Store-Shoes/" target="_blank" class="btn">معاينة مشروع Mimo Store 🔗</a>
-        </div>
-
-        <!-- المشروع الثاني -->
-        <div class="project-card">
-            <div>
-                <h2>Mimo Restaurant</h2>
-                <p>موقع مطعم تفاعلي فاخر يعرض منيو الطعام مع تجربة حجز طاولات وسلة مشتريات بستايل مظلم عصرية.</p>
-            </div>
-            <a href="https://ahmedemad0311.github.io/Mimo-Restaurant/" target="_blank" class="btn">معاينة مشروع Mimo Restaurant 🔗</a>
-        </div>
-
-        <!-- المشروع الثالث -->
-        <div class="project-card">
-            <div>
-                <h2>Mimo Pass</h2>
-                <p>أداة ذكية لتوليد كلمات مرور قوية وعشوائية بنقرة واحدة، لتأمين الحسابات بأقصى درجات الأمان.</p>
-            </div>
-            <a href="https://ahmedemad0311.github.io/Mimo-Pass/" target="_blank" class="btn">معاينة مشروع Mimo Pass 🔗</a>
-        </div>
-
-        <!-- المشروع الرابع -->
-        <div class="project-card">
-            <div>
-                <h2>Mimo Tasks</h2>
-                <p>تطبيق ويب عصري لتنظيم المهام اليومية وإدارتها بكفاءة عالية، يتيح لك إضافة وتتبع وحذف المهام بسهولة بواجهة مظلمة سريعة وجذابة.</p>
-            </div>
-            <a href="https://ahmedemad0311.github.io/Mimo-Tasks/" target="_blank" class="btn">معاينة مشروع Mimo Tasks 🔗</a>
-        </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <h2><span>#</span> تواصل معايا</h2>
-        <div class="contact-links">
-            <a href="https://github.com/ahmedemad0311" target="_blank" class="btn">GitHub 🔗</a>
-            <a href="mailto:ahmedemadknana@gmail.com" class="btn">إيميل ✉️</a>
-            <a href="https://wa.me/201022734368" target="_blank" class="btn">واتساب 💬</a>
-        </div>
-    </section>
-
-    <footer>
-        <p dir="ltr">&copy; 2026 Ahmed Qunana. All Rights Reserved.</p>
-    </footer>
-
+<canvas id="bg"></canvas><div id="bar"></div>
+<header>
+<h1>أحمد قنانة <span>| Ahmed Qunana</span></h1>
+<p>مطور واجهات ومبرمج طموح | مهتم بتطوير الويب وتقنيات المستقبل</p>
+<nav><a href="#about">نبذة</a><a href="#projects">مشاريعي</a><a href="#sites">Mimo Sites</a><a href="#contact">تواصل</a></nav>
+</header>
+<section class="sec about rev" id="about"><h2><span>#</span> نبذة عني</h2>
+<p>أنا أحمد قنانة، مبرمج مصري بيتعلم تطوير الويب من الصفر. ببحب أبني مواقع ومشاريع حقيقية بنفسي، وكل مشاريعي تحت اسم Mimo.</p>
+<p style="margin-top:14px"><a class="btn" href="https://ahmedemad0311.github.io/Mimo-Sites/intro.html" target="_blank">شوف الـ Intro والسيرة الذاتية ✨</a></p></section>
+<section class="sec" id="projects"><h2 class="rev"><span>#</span> المشاريع</h2><div class="grid"><div class="project-card rev"><div><div class="ico">🛍️</div><h2>Mimo Store (Shoes)</h2><p>متجر إلكتروني أرشيفي لأحدث السنيكرز والتريندات مع لوحة تحكم سرية (Admin CRUD) ودعم لطلب الواتساب.</p></div><a href="https://ahmedemad0311.github.io/Mimo-Store-Shoes/" target="_blank" class="btn">معاينة Mimo Store (Shoes) 🔗</a></div><div class="project-card rev"><div><div class="ico">🍽️</div><h2>Mimo Restaurant</h2><p>موقع مطعم تفاعلي فاخر يعرض منيو الطعام مع تجربة حجز طاولات وسلة مشتريات بستايل مظلم عصري.</p></div><a href="https://ahmedemad0311.github.io/Mimo-Restaurant/" target="_blank" class="btn">معاينة Mimo Restaurant 🔗</a></div><div class="project-card rev"><div><div class="ico">🔐</div><h2>Mimo Pass</h2><p>أداة ذكية لتوليد كلمات مرور قوية وعشوائية بنقرة واحدة، لتأمين الحسابات بأقصى درجات الأمان.</p></div><a href="https://ahmedemad0311.github.io/Mimo-Pass/" target="_blank" class="btn">معاينة Mimo Pass 🔗</a></div><div class="project-card rev"><div><div class="ico">✅</div><h2>Mimo Tasks</h2><p>تطبيق ويب عصري لتنظيم المهام اليومية وإدارتها بكفاءة عالية، يتيح لك إضافة وتتبع وحذف المهام بسهولة بواجهة مظلمة سريعة وجذابة.</p></div><a href="https://ahmedemad0311.github.io/Mimo-Tasks/" target="_blank" class="btn">معاينة Mimo Tasks 🔗</a></div></div></section>
+<section class="sec" id="sites"><h2 class="rev"><span>#</span> Mimo Sites (مواقع صغيرة)</h2><div class="grid"><div class="project-card rev"><div><div class="ico">✨</div><h2>Mimo Intro</h2><p>أنيميشن للاسم واللقب + السيرة الذاتية</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/intro.html" target="_blank" class="btn">معاينة Mimo Intro 🔗</a></div><div class="project-card rev"><div><div class="ico">🕒</div><h2>Mimo Clock</h2><p>ساعة رقمية بالتاريخ</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/clock.html" target="_blank" class="btn">معاينة Mimo Clock 🔗</a></div><div class="project-card rev"><div><div class="ico">🎲</div><h2>Mimo Dice</h2><p>نرد</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/dice.html" target="_blank" class="btn">معاينة Mimo Dice 🔗</a></div><div class="project-card rev"><div><div class="ico">🧮</div><h2>Mimo Calculator</h2><p>آلة حاسبة</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/calc.html" target="_blank" class="btn">معاينة Mimo Calculator 🔗</a></div><div class="project-card rev"><div><div class="ico">⏱️</div><h2>Mimo Stopwatch</h2><p>ساعة إيقاف</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/stopwatch.html" target="_blank" class="btn">معاينة Mimo Stopwatch 🔗</a></div><div class="project-card rev"><div><div class="ico">🪙</div><h2>Mimo Coin</h2><p>ملك أو كتابة</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/coin.html" target="_blank" class="btn">معاينة Mimo Coin 🔗</a></div><div class="project-card rev"><div><div class="ico">🎨</div><h2>Mimo Colors</h2><p>مولد ألوان</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/colors.html" target="_blank" class="btn">معاينة Mimo Colors 🔗</a></div><div class="project-card rev"><div><div class="ico">📝</div><h2>Mimo Notes</h2><p>ملاحظات بتتحفظ تلقائي</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/notes.html" target="_blank" class="btn">معاينة Mimo Notes 🔗</a></div><div class="project-card rev"><div><div class="ico">👆</div><h2>Mimo Clicker</h2><p>لعبة دوس بأسرع ما تقدر</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/click.html" target="_blank" class="btn">معاينة Mimo Clicker 🔗</a></div><div class="project-card rev"><div><div class="ico">💬</div><h2>Mimo Quotes</h2><p>اقتباسات وأمثال</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/quotes.html" target="_blank" class="btn">معاينة Mimo Quotes 🔗</a></div><div class="project-card rev"><div><div class="ico">🎤</div><h2>Mimo Hamo</h2><p>أغاني حمو الطيخا</p></div><a href="https://ahmedemad0311.github.io/Mimo-Sites/hamo.html" target="_blank" class="btn">معاينة Mimo Hamo 🔗</a></div></div>
+<p class="rev" style="text-align:center;margin-top:18px"><a class="btn" href="https://ahmedemad0311.github.io/Mimo-Sites/" target="_blank">كل المواقع في صفحة واحدة 🚀</a></p></section>
+<section class="sec contact rev" id="contact"><h2><span>#</span> تواصل معايا</h2>
+<div class="contact-links"><a href="https://github.com/ahmedemad0311" target="_blank" class="btn">GitHub 🔗</a><a href="mailto:ahmedemadknana@gmail.com" class="btn">إيميل ✉️</a><a href="https://wa.me/201022734368" target="_blank" class="btn">واتساب 💬</a></div></section>
+<footer><p dir="ltr">&copy; 2026 Ahmed Qunana. All Rights Reserved.</p></footer>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rev').forEach((x,i)=>{x.style.transitionDelay=(i%4)*70+'ms';io.observe(x)});
+const bar=document.getElementById('bar');addEventListener('scroll',()=>{bar.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'});
+const cv=document.getElementById('bg'),g=cv.getContext('2d');let W,H,P=[];function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+for(let n=0;n<45;n++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4});
+(function d(){g.clearRect(0,0,W,H);P.forEach((p,a)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;g.fillStyle='rgba(255,71,87,.7)';g.fillRect(p.x,p.y,2,2);for(let b=a+1;b<P.length;b++){const q=P[b],dx=p.x-q.x,dy=p.y-q.y,s=dx*dx+dy*dy;if(s<12000){g.strokeStyle='rgba(255,71,87,'+(1-s/12000)*.25+')';g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}});requestAnimationFrame(d)})();
+</script>
 </body>
 </html>
