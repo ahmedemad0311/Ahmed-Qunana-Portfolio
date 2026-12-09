@@ -137,29 +137,6 @@ fbtns.forEach(function(b){b.onclick=function(){
 
 </script>
 <script>
-const CATKEYS=["games","tools","apps","creative","experiments"];
-
-const fbtns=Array.prototype.slice.call(document.querySelectorAll('.fchip'));
-function applyFilter(f){
-  fbtns.forEach(function(x){x.classList.toggle('on',x.dataset.f===f)});
-  document.querySelectorAll('.catblock').forEach(function(bl){
-    const show=(f==='all'||bl.dataset.cat===f);
-    bl.classList.toggle('hide',!show);
-    if(show)bl.querySelectorAll('.rev').forEach(function(e){e.classList.add('in')});
-  });
-}
-fbtns.forEach(function(b){b.onclick=function(){
-  applyFilter(b.dataset.f);
-  try{history.replaceState(null,'',b.dataset.f==='all'?location.pathname:'#'+b.dataset.f)}catch(e){}
-}});
-(function(){
-  const h=(location.hash||'').replace('#','');
-  if(h&&CATKEYS.indexOf(h)>-1)applyFilter(h);
-})();
-
-</script>
-
-<script>
 (function(){
   var inp=document.getElementById('psearch'),cnt=document.getElementById('psearchn'),nores=document.getElementById('pnores');
   if(!inp)return;
